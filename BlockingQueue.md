@@ -3,7 +3,7 @@ A blocking queue is a queue that blocks when you try to **dequeue **from it and 
 ### Blocking Queue Implementation
 The implementation of a blocking queue looks similar to a[Bounded Semaphore](http://tutorials.jenkov.com/java-concurrency/semaphores.html#bounded). Here is a simple implementation of a blocking queue:
 
-````
+```
 public class BlockingQueue {
 
   private List queue = new LinkedList();
@@ -24,6 +24,8 @@ public class BlockingQueue {
     }
     this.queue.add(item);
   }
+
+
   public synchronized Object dequeue()
   throws InterruptedException{
     while(this.queue.size() == 0){
@@ -32,9 +34,10 @@ public class BlockingQueue {
     if(this.queue.size() == this.limit){
       notifyAll();
     }
+
     return this.queue.remove(0);
   }
 
 }
-
- 
+```
+Notice how notifyAll() is only called from enqueue() and dequeue() if the queue size is equal to the size bounds (0 or limit). If the queue size is not equal to either bound when enqueue() or dequeue() is called, there can be no threads waiting to either enqueue or dequeue items.
