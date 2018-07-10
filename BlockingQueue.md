@@ -1,7 +1,7 @@
 A blocking queue is a queue that blocks when you try to **dequeue **from it and the queue is empty, or if you try to **enqueue **items to it and the queue is already full. A thread trying to dequeue from an empty queue is blocked until some other thread inserts an item into the queue. A thread trying to enqueue an item in a full queue is blocked until some other thread makes space in the queue, either by dequeuing one or more items or clearing the queue completely.
 
 ### Blocking Queue Implementation
-The implementation of a blocking queue looks similar to a [Bounded Semaphore](http://tutorials.jenkov.com/java-concurrency/semaphores.html#bounded). Here is a simple implementation of a blocking queue:
+The implementation of a blocking queue looks similar to a [Bounded Semaphore](http://tutorials.jenkov.com/java-concurrency/semaphores.html#bounded). Here is a simple implementation of a [Blocking Queue](http://tutorials.jenkov.com/java-util-concurrent/blockingqueue.html):
 
 ```
 public class BlockingQueue {
@@ -61,7 +61,7 @@ queue.put("1");
 String string = queue.take();
 ```
 
-### 1. LinkedBlockingQueue
+### 2. LinkedBlockingQueue
 he LinkedBlockingQueue class implements the BlockingQueue interface. Read the BlockingQueue text for more information about the interface.
 
 The **LinkedBlockingQueue **keeps the elements internally in a linked structure (linked nodes). This linked structure can optionally have an upper bound if desired. If no upper bound is specified, Integer.MAX_VALUE is used as the upper bound.
@@ -75,3 +75,24 @@ bounded.put("Value");
 
 String value = bounded.take();
 ```
+### 3. PriorityBlockingQueue
+PriorityBlockingQueue class implements the BlockingQueue interface. Read the BlockingQueue text for more information about the interface.
+
+The PriorityBlockingQueue is an unbounded concurrent queue. It uses the same ordering rules as the java.util.PriorityQueue class. You cannot insert null into this queue.
+
+All elements inserted into the PriorityBlockingQueue must implement the java.lang.Comparable interface. The elements thus order themselves according to whatever priority you decide in your Comparable implementation.
+
+Notice that the PriorityBlockingQueue does not enforce any specific behaviour for elements that have equal priority (compare() == 0).
+
+Also notice, that in case you obtain an Iterator from a PriorityBlockingQueue, the Iterator does not guarantee to iterate the elements in priority order.
+```
+BlockingQueue queue   = new PriorityBlockingQueue();
+    //String implements java.lang.Comparable
+    queue.put("Value");
+    String value = queue.take();
+```
+
+### 4. SynchronousQueue
+The SynchronousQueue class implements the BlockingQueue interface. Read the BlockingQueue text for more information about the interface.
+
+The SynchronousQueue is a queue that can only contain a single element internally. A thread inseting an element into the queue is blocked until another thread takes that element from the queue. Likewise, if a thread tries to take an element and no element is currently present, that thread is blocked until a thread insert an element into the queue.
