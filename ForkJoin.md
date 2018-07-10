@@ -6,7 +6,7 @@ The fork and join principle consists of two steps which are performed recursivel
 
 ### Fork
 A task that uses the fork and join principle can fork (split) itself into smaller subtasks which can be executed concurrently. This is illustrated in the diagram below:
-![http://tutorials.jenkov.com/images/java-concurrency-utils/java-fork-and-join-1.png](Fork)
+![fork](http://tutorials.jenkov.com/images/java-concurrency-utils/java-fork-and-join-1.png)
 
 By splitting itself up into subtasks, each subtask can be executed in parallel by different CPUs, or different threads on the same CPU.
 
