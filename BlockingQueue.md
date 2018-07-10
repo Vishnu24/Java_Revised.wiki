@@ -49,6 +49,29 @@ public class BlockingQueue {
 ```
 Notice how notifyAll() is only called from enqueue() and dequeue() if the queue size is equal to the size bounds (0 or limit). If the queue size is not equal to either bound when enqueue() or dequeue() is called, there can be no threads waiting to either enqueue or dequeue items.
 
+### Blocking Queue Methods
+
+A BlockingQueue has 4 different sets of methods for inserting, removing and examining the elements in the queue. Each set of methods behaves differently in case the requested operation cannot be carried out immediately. Here is a table of the methods.
+
+              
+           Throws Exception Special Value  Blocks      Times Out
+**Insert**     add(o)          offer(o)	      put(o)	offer(o, timeout, timeunit)
+
+**Remove**    remove(o)	       poll()	      take()	poll(timeout, timeunit)
+
+**Examine**   element()	       peek()	 
+
+The 4 different sets of behaviour means this:
+
+ * **Throws Exception**: If the attempted operation is not possible immediately, an exception is thrown.
+* **Special Value:** If the attempted operation is not possible immediately, a special value is returned (often true / false).
+* **Blocks**: If the attempted operation is not possible immedidately, the method call blocks until it is.
+* **Times Out**:  If the attempted operation is not possible immediately, the method call blocks until it is, but waits no longer than the given timeout. Returns a special value telling whether the operation succeeded or not (typically true / false).
+
+It is not possible to insert null into a BlockingQueue. If you try to insert null, the BlockingQueue will throw a NullPointerException.
+
+It is also possible to access all the elements inside a BlockingQueue, and not just the elements at the start and end. For instance, say you have queued an object for processing, but your application decides to cancel it. You can then call e.g. remove(o) to remove a specific object in the queue. However, this is not done very efficiently, so you should not use these Collection methods unless you really have to.	 
+
 ### BlockingQueue Types
 1. unbounded queue – can grow almost indefinitely
 1. bounded queue – with maximal capacity defined
@@ -103,3 +126,5 @@ BlockingQueue queue   = new PriorityBlockingQueue();
 The SynchronousQueue class implements the BlockingQueue interface. Read the BlockingQueue text for more information about the interface.
 
 The SynchronousQueue is a queue that can only contain a single element internally. A thread inseting an element into the queue is blocked until another thread takes that element from the queue. Likewise, if a thread tries to take an element and no element is currently present, that thread is blocked until a thread insert an element into the queue.
+
+[Refrence](http://tutorials.jenkov.com/java-util-concurrent/blockingqueue.html)
