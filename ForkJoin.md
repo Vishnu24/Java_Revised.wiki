@@ -17,6 +17,7 @@ The limit for when it makes sense to fork a task into subtasks is also called a 
 ### Join
 When a task has split itself up into subtasks, the task waits until the subtasks have finished executing.
 Once the subtasks have finished executing, the task may join (merge) all the results into one result. This is illustrated in the diagram below:
-![Join](Of course, not all types of tasks may return a result. If the tasks do not return a result then a task just waits for its subtasks to complete. No result merging takes place then.)
+![Join](http://tutorials.jenkov.com/images/java-concurrency-utils/java-fork-and-join-2.png)
+Of course, not all types of tasks may return a result. If the tasks do not return a result then a task just waits for its subtasks to complete. No result merging takes place then.)
 Of course, not all types of tasks may return a result. If the tasks do not return a result then a task just waits for its subtasks to complete. No result merging takes place then.
 
