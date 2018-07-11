@@ -86,3 +86,10 @@ public class MyRecursiveAction extends RecursiveAction {
     }
 }
 ````
+
+This example is very simplified. The **MyRecursiveAction** simply takes a fictive workLoad as parameter to its constructor. If the **workLoad** is above a certain threshold, the work is split into subtasks which are also scheduled for execution (via the .fork() method of the subtasks. If the workLoad is below a certain threshold then the work is carried out by the **MyRecursiveAction** itself.
+You can schedule a MyRecursiveAction for execution like this:
+````
+MyRecursiveAction myRecursiveAction = new MyRecursiveAction(24);
+forkJoinPool.invoke(myRecursiveAction);
+````
