@@ -1,8 +1,8 @@
 Java Revised
 *  [MutiThreading](https://github.com/Vishnu24/Java_Revised/wiki/MutliThreading/_edit)
-* Data Structure
-* Collections
-* JVM
+* [Data Structure](https://github.com/Vishnu24/Java_Revised/wiki/Data-Structure)
+* [Collections](https://github.com/Vishnu24/Java_Revised/wiki/Collections)
+* [JVM](https://github.com/Vishnu24/Java_Revised/wiki/JVM)
 * Memory Mangement
 * Exception Handling
 
