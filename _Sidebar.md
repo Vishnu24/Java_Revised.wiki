@@ -4,5 +4,5 @@ Java Revised
 * [Collections](https://github.com/Vishnu24/Java_Revised/wiki/Collections)
 * [JVM](https://github.com/Vishnu24/Java_Revised/wiki/JVM)
 * [Memory Mangement](https://github.com/Vishnu24/Java_Revised/wiki/Memory-Mangement)
-*  [](https://github.com/Vishnu24/Java_Revised/wiki/Exception-Handling)
+*  [Exception Handling](https://github.com/Vishnu24/Java_Revised/wiki/Exception-Handling)
 
