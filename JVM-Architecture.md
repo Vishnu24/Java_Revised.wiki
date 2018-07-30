@@ -41,4 +41,8 @@ Performs verification, preparation, and (optionally) resolution.
 **1.3 Initialization **
  In this phase, all static variables are assigned with their values defined in the code and static block(if any). This is executed executed from top to bottom in a class and from parent to child in class hierarchy.
 
+Note : JVM follow **Delegation-Hierarchy principle** to load classes. System class loader delegate load request to extension class loader and extension class loader delegate request to boot-strap class loader. If class found in boot-strap path, class is loaded otherwise request again transfers to extension class loader and then to system class loader. At last if system class loader fails to load class, then we get run-time exception **java.lang.ClassNotFoundException.**
+
+![Delegation Hierchy](https://cdncontribute.geeksforgeeks.org/wp-content/uploads/jvmclassloader.jpg)
+
 
