@@ -68,3 +68,7 @@ It reads the byte-code line by line, use data and information present in various
 **2.4 Profiler** – A special component, responsible for finding hotspots, i.e. whether the method is called multiple times or not.
 
 Garbage Collector: Collects and removes unreferenced objects. Garbage Collection can be triggered by calling "System.gc()", but the execution is not guaranteed. Garbage collection of the JVM collects the objects that are created.
+
+**Java Native Interface (JNI)**: JNI will be interacting with the Native Method Libraries and provides the Native Libraries required for the Execution Engine.
+
+**Native Method Libraries:**It is a collection of the Native Libraries which is required for the Execution Engine.
