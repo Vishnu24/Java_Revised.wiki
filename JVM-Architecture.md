@@ -71,4 +71,4 @@ Garbage Collector: Collects and removes unreferenced objects. Garbage Collection
 
 **Java Native Interface (JNI)**: JNI will be interacting with the Native Method Libraries and provides the Native Libraries required for the Execution Engine.
 
-**Native Method Libraries:**It is a collection of the Native Libraries which is required for the Execution Engine.
+**Native Method Libraries:** It is a collection of the Native Libraries which is required for the Execution Engine.
