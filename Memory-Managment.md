@@ -88,6 +88,15 @@ SoftReference<StringBuilder> reference = new SoftReference<>(new StringBuilder()
 **4. Phantom Reference**
 Used to schedule post-mortem cleanup actions, since we know for sure that objects are no longer alive. Used only with a reference queue, since the .get() method of such references will always return null. These types of references are considered preferable to finalizers.
 
+### Java Heap Memory Switches
+Java provides a lot of memory switches that we can use to set the memory sizes and their ratios. Some of the commonly used memory switches are:
+* **–Xms**	For setting the initial heap size when JVM starts
+* **-Xmx**	For setting the maximum heap size
+* **-Xmn**	For setting the size of young generation, rest of the space goes for old generation
+* **-XX:PermGen**	For setting the initial size of the Permanent Generation Memory
+* **-XX:MaxPermGen**	For setting the maximum size of Perm Gen
+* **-XX:SurvivorRatio**	For providing ratio of Eden space, for example if young generation size is 10m and VM switch is –XX:SurvivorRatio=2 then 5m will be reserved for Eden space and 2.5m each for both the Survivor spaces. The default value is 8
+* **-XX:NewRatio**	For providing ratio of old/new generation sizes. The default value is 2
 
 Refrences
 * [Done Java Memory Mangement](https://dzone.com/articles/java-memory-management)
