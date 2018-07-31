@@ -64,6 +64,16 @@ The Just-In-Time (JIT) compiler stores the compiled code in an area called code 
 
 Some of the performance issues and the problem of the compiler not getting re-enabled has been addressed in Java 8 and one of the solution to avoid these issues in Java 7 is to increase the size of the code cache up to a point never being reached.
 
+### Stop the World Event
+All the Garbage Collections are “Stop the World” events because all application threads are stopped until the operation completes.
+
+Since Young generation keeps short-lived objects, **Minor GC**(On Young Generation) is very fast and the application doesn’t get affected by this.
+
+However Major GC takes longer time because it checks all the live objects. Major GC should be minimized because it will make your application unresponsive for the garbage collection duration. So if you have a responsive application and there are a lot of Major Garbage Collection happening, you will notice timeout errors.
+
+The duration taken by garbage collector depends on the strategy used for garbage collection. That’s why it’s necessary to monitor and tune the garbage collector to avoid timeouts in the highly responsive applications.
+
+
 ### Reference Types
 If you look closely at the Memory Structure picture, you will probably notice that the arrows representing the references to the objects from the heap are actually of different types. That is because, in the Java programming language, we have different types of references: **strong, weak, soft, and phantom references**. The difference between the types of references is that the objects on the heap they refer to are eligible for garbage collecting under the different criteria. Let’s have a closer look at each of them.
 
