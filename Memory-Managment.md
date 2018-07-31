@@ -50,3 +50,46 @@ Other important and interesting flags related to the overall heap are -XX:Surviv
 ### [Permanent Generation] Permgen space (Replaced by Metaspace since Java 8)
 The 'Permgen' is used to store the following information: Constant Pool (Memory Pool), Field & Method Data and Code. Each of them related to the same specifics as their name suggests.
 
+More Points
+
+### Metaspace
+
+With Java 8, there is no Perm Gen, that means there is no more “java.lang.OutOfMemoryError: PermGen” space problems. Unlike Perm Gen which resides in the Java heap, Metaspace is not part of the heap. Most allocations of the class metadata are now allocated out of native memory. Metaspace by default auto increases its size (up to what the underlying OS provides), while Perm Gen always has fixed maximum size. Two new flags can be used to set the size of the metaspace, they are: “-XX:MetaspaceSize” and “-XX:MaxMetaspaceSize”. The theme behind the Metaspace is that the lifetime of classes and their metadata matches the lifetime of the classloaders. That is, as long as the classloader is alive, the metadata remains alive in the Metaspace and can’t be freed.
+
+### Code Cache
+
+When a Java program is run, it executes the code in a tiered manner. In the first tier, it uses client compiler (C1 compiler) in order to compile the code with instrumentation. The profiling data is used in the second tier (C2 compiler) for the server compiler, to compile that code in an optimized manner. Tiered compilation is not enabled by default in Java 7, but is enabled in Java 8.
+
+The Just-In-Time (JIT) compiler stores the compiled code in an area called code cache. It is a special heap that holds the compiled code. This area is flushed if its size exceeds a threshold and these objects are not relocated by the GC.
+
+Some of the performance issues and the problem of the compiler not getting re-enabled has been addressed in Java 8 and one of the solution to avoid these issues in Java 7 is to increase the size of the code cache up to a point never being reached.
+
+### Reference Types
+If you look closely at the Memory Structure picture, you will probably notice that the arrows representing the references to the objects from the heap are actually of different types. That is because, in the Java programming language, we have different types of references: **strong, weak, soft, and phantom references**. The difference between the types of references is that the objects on the heap they refer to are eligible for garbage collecting under the different criteria. Let’s have a closer look at each of them.
+
+**1. Strong Reference**
+These are the most popular reference types that we all are used to. As StringBuilder, we actually hold a strong reference to an object from the heap. The object on the heap it is not garbage collected while there is a strong reference pointing to it, or if it is strongly reachable through a chain of strong references.
+
+**2. Weak Reference**
+In simple terms, a weak reference to an object from the heap is most likely to not survive after the next garbage collection process. A weak reference is created as follows:
+````
+WeakReference<StringBuilder> reference = new WeakReference<>(new StringBuilder());
+````
+A nice use case for weak references are caching scenarios. Imagine that you retrieve some data, and you want it to be stored in memory as well — the same data could be requested again. On the other hand, you are not sure when, or if, this data will be requested again. So you can keep a weak reference to it, and in case the garbage collector runs, it could be that it destroys your object on the heap. Therefore, after a while, if you want to retrieve the object you refer to, you might suddenly get back a null value. A nice implementation for caching scenarios is the collection WeakHashMap<K,V>. If we open the WeakHashMap class in the Java API, we see that its entries actually extend the WeakReference class and uses its ref field as the map’s key:
+````
+private static class Entry<K,V> extends WeakReference<Object> implements Map.Entry<K,V> {
+    V value;
+````
+**3. Soft Reference**
+These types of references are used for more memory-sensitive scenarios, since those are going to be garbage collected only when your application is running low on memory. Therefore, as long as there is no critical need to free up some space, the garbage collector will not touch softly reachable objects. Java guarantees that all soft referenced objects are cleaned up before it throws an **OutOfMemoryError**. The **Javadocs **state, “all soft references to softly-reachable objects are guaranteed to have been cleared before the virtual machine throws an **OutOfMemoryError**.”
+````
+SoftReference<StringBuilder> reference = new SoftReference<>(new StringBuilder());
+````
+**4. Phantom Reference**
+Used to schedule post-mortem cleanup actions, since we know for sure that objects are no longer alive. Used only with a reference queue, since the .get() method of such references will always return null. These types of references are considered preferable to finalizers.
+
+
+Refrences
+* [Done Java Memory Mangement](https://dzone.com/articles/java-memory-management)
+* [DZone Memory Model](https://dzone.com/articles/java-memory-architecture-model-garbage-collection)
+* [Java Memory Managment](https://betsol.com/2017/06/java-memory-management-for-java-virtual-machine-jvm/)
