@@ -98,6 +98,8 @@ SoftReference<StringBuilder> reference = new SoftReference<>(new StringBuilder()
 **4. Phantom Reference**
 Used to schedule post-mortem cleanup actions, since we know for sure that objects are no longer alive. Used only with a reference queue, since the .get() method of such references will always return null. These types of references are considered preferable to finalizers.
 
+[More About Reference Types](https://dzone.com/articles/reference-types-java-part-1)
+
 ### Java Heap Memory Switches
 Java provides a lot of memory switches that we can use to set the memory sizes and their ratios. Some of the commonly used memory switches are:
 * **–Xms**	For setting the initial heap size when JVM starts
