@@ -27,3 +27,6 @@ ExecutorService threadPoolExecutor =
                 new LinkedBlockingQueue<Runnable>()
                 );
 ````
+
+Refrences
+https://dzone.com/articles/scalable-java-thread-pool-executor
