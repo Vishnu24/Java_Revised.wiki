@@ -14,7 +14,7 @@
 
 ### Lambda Expression
 
-Refrence
+Reference
 https://beginnersbook.com/2017/10/java-lambda-expressions-tutorial-with-examples/
 
 ### Method Refrences
@@ -28,7 +28,8 @@ Refrences
 https://beginnersbook.com/2017/10/java-functional-interfaces/
 
 ### Interface changes: Default and static methods
-Refrences
+References
+
 https://beginnersbook.com/2017/10/java-8-interface-changes-default-method-and-static-method/
 
 ### Streams
