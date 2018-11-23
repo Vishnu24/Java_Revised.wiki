@@ -47,3 +47,6 @@ More Methods
 * getQueuedThreads()
 * tryAcquire()
 * etc.
+
+
+https://crunchify.com/what-is-java-semaphore-and-mutex-java-concurrency-multithread-explained-with-example/
